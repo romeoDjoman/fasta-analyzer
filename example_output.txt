@@ -1,0 +1,48 @@
+==================================================
+       ANALYSEUR DE FICHIERS FASTA
+==================================================
+
+📂 Fichier analysé : sequences.fasta
+
+Nombre de séquences analysées : 4
+
+==================================================
+Séquence : seq1_human_BRCA1
+==================================================
+Longueur : 90 bp
+GC%      : 47.78%
+Statut   : ✅ Valide
+
+==================================================
+Séquence : seq2_bacteria
+==================================================
+Longueur : 30 bp
+GC%      : 53.33%
+Statut   : ✅ Valide
+
+==================================================
+Séquence : seq3_invalid
+==================================================
+Longueur : 11 bp
+GC%      : 36.36%
+Statut   : ❌ Invalide
+Caractères non autorisés : X, Y, Z
+
+==================================================
+Séquence : seq4_high_gc
+==================================================
+Longueur : 18 bp
+GC%      : 100.00%
+Statut   : ✅ Valide
+
+==================================================
+STATISTIQUES GLOBALES
+==================================================
+Longueur totale  : 149 bp
+Longueur moyenne : 37.25 bp
+Longueur min     : 11 bp
+Longueur max     : 90 bp
+GC% moyen        : 59.37%
+Séquences valides: 3/4
+
+✅ Analyse terminée avec succès !
