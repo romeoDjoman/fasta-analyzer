@@ -166,8 +166,3 @@ print(invalides)  # ['X', 'Y', 'Z']
 - [ ] Support FASTQ (avec scores qualité)
 - [ ] Parallélisation pour gros fichiers
 
-
-## 🙏 Remerciements
-
-Projet développé dans le cadre de mon apprentissage en bioinformatique appliquée.
-
