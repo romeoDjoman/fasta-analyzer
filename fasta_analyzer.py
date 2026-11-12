@@ -10,7 +10,7 @@ Fonctionnalités :
 - Calcul de statistiques (longueur, GC%)
 - Génération de rapports
 
-Auteur : [Ton Nom]
+Auteur : Romeo Djoman
 Date : Novembre 2025
 """
 
