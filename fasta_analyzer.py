@@ -1,223 +1,103 @@
 #!/usr/bin/env python3
-"""
-Analyseur de fichiers FASTA
-============================
-Script professionnel d'analyse de séquences biologiques.
-
-Fonctionnalités :
-- Parsing de fichiers FASTA
-- Validation des séquences (nucléotides ATCGN)
-- Calcul de statistiques (longueur, GC%)
-- Génération de rapports
-
-Auteur : Romeo Djoman
-Date : Novembre 2025
-"""
+"""Analyse de fichiers FASTA ADN : longueur, GC% et alphabet ATCGN."""
 
 import sys
 
 
 def parse_fasta(filepath):
-    """
-    Parse un fichier FASTA et retourne un dictionnaire de séquences.
-
-    Args:
-        filepath (str): Chemin vers le fichier FASTA
-
-    Returns:
-        dict: {header: sequence}
-
-    Raises:
-        FileNotFoundError: Si le fichier n'existe pas
-    """
     sequences = {}
-    header_actuel = None
-    sequence_actuelle = ""
+    header = None
+    sequence = []
 
     try:
-        with open(filepath, "r") as fichier:
-            for ligne in fichier:
-                ligne = ligne.strip()
-
-                # Ignorer les lignes vides
-                if not ligne:
+        with open(filepath, encoding="utf-8") as file:
+            for line in file:
+                line = line.strip()
+                if not line:
                     continue
-
-                if ligne.startswith(">"):
-                    # Sauvegarder la séquence précédente
-                    if header_actuel is not None:
-                        sequences[header_actuel] = sequence_actuelle
-
-                    # Nouveau header
-                    header_actuel = ligne[1:]
-                    sequence_actuelle = ""
+                if line.startswith(">"):
+                    if header is not None:
+                        sequences[header] = "".join(sequence)
+                    header = line[1:]
+                    sequence = []
                 else:
-                    # Accumuler la séquence
-                    sequence_actuelle += ligne
-
-            # Sauvegarder la dernière séquence
-            if header_actuel is not None:
-                sequences[header_actuel] = sequence_actuelle
-
+                    sequence.append(line)
     except FileNotFoundError:
-        print(f"❌ Erreur : Le fichier '{filepath}' n'existe pas.")
+        print(f"Fichier introuvable : {filepath}", file=sys.stderr)
         return {}
+
+    if header is not None:
+        sequences[header] = "".join(sequence)
 
     return sequences
 
 
 def validate_sequence(sequence):
-    """
-    Vérifie qu'une séquence ne contient que des nucléotides valides (ATCGN).
-
-    Args:
-        sequence (str): Séquence ADN à valider
-
-    Returns:
-        tuple: (est_valide, liste_caractères_invalides)
-
-    Exemples:
-        >>> validate_sequence("ATCG")
-        (True, [])
-        >>> validate_sequence("ATCGXYZ")
-        (False, ['X', 'Y', 'Z'])
-    """
-    nucleotides_valides = "ATCGN"
-    caracteres_invalides = set()
-    sequence = sequence.upper()  # Conversion en majuscules
-
-    for char in sequence:
-        if char not in nucleotides_valides:
-            caracteres_invalides.add(char)
-
-    if len(caracteres_invalides) == 0:
-        return (True, [])
-    else:
-        return (False, sorted(list(caracteres_invalides)))
+    invalid = sorted(set(sequence.upper()) - set("ATCGN"))
+    return not invalid, invalid
 
 
 def calculate_stats(sequences):
-    """
-    Calcule des statistiques biologiques sur les séquences.
-
-    Args:
-        sequences (dict): {header: sequence}
-
-    Returns:
-        dict: Statistiques par séquence
-    """
     stats = {}
 
     for header, sequence in sequences.items():
-        # Longueur
-        longueur = len(sequence)
-
-        # Pourcentage GC
-        gc_count = sequence.count('G') + sequence.count('C')
-        gc_percent = (gc_count / longueur * 100) if longueur > 0 else 0
-
-        # Validation
-        valide, invalides = validate_sequence(sequence)
-
+        length = len(sequence)
+        gc_percent = 0 if length == 0 else round(
+            100 * (sequence.upper().count("G") + sequence.upper().count("C")) / length,
+            2,
+        )
+        valid, invalid = validate_sequence(sequence)
         stats[header] = {
-            "longueur": longueur,
-            "gc_percent": round(gc_percent, 2),
-            "valide": valide,
-            "invalides": invalides
+            "length": length,
+            "gc_percent": gc_percent,
+            "valid": valid,
+            "invalid": invalid,
         }
 
     return stats
 
 
 def print_report(sequences, stats):
-    """
-    Affiche un rapport formaté des analyses.
+    print(f"Nombre de séquences : {len(sequences)}\n")
 
-    Args:
-        sequences (dict): Dictionnaire des séquences
-        stats (dict): Dictionnaire des statistiques
-    """
-    print(f"Nombre de séquences analysées : {len(sequences)}\n")
-
-    for header in sequences:
+    for header, sequence in sequences.items():
         stat = stats[header]
-
-        print(f"{'='*50}")
-        print(f"Séquence : {header}")
-        print(f"{'='*50}")
-        print(f"Longueur : {stat['longueur']} bp")
-        print(f"GC%      : {stat['gc_percent']:.2f}%")
-
-        if stat['valide']:
-            print("Statut   : ✅ Valide")
+        print(header)
+        print(f"  Longueur : {stat['length']} bp")
+        print(f"  GC%      : {stat['gc_percent']:.2f}%")
+        if stat["valid"]:
+            print("  Alphabet : ATCGN")
         else:
-            invalides_str = ", ".join(stat['invalides'])
-            print(f"Statut   : ❌ Invalide")
-            print(f"Caractères non autorisés : {invalides_str}")
-
+            print(f"  Caractères hors ATCGN : {', '.join(stat['invalid'])}")
         print()
 
 
-def calculate_global_stats(sequences, stats):
-    """
-    Calcule les statistiques globales sur toutes les séquences.
+def print_global_stats(stats):
+    lengths = [stat["length"] for stat in stats.values()]
+    gc_values = [stat["gc_percent"] for stat in stats.values()]
+    valid_count = sum(stat["valid"] for stat in stats.values())
 
-    Args:
-        sequences (dict): Dictionnaire des séquences
-        stats (dict): Dictionnaire des statistiques
-    """
-    if not sequences:
-        return
-
-    longueurs = [stat['longueur'] for stat in stats.values()]
-    gc_percents = [stat['gc_percent'] for stat in stats.values()]
-    nb_valides = sum(1 for stat in stats.values() if stat['valide'])
-
-    print(f"{'='*50}")
-    print("STATISTIQUES GLOBALES")
-    print(f"{'='*50}")
-    print(f"Longueur totale  : {sum(longueurs)} bp")
-    print(f"Longueur moyenne : {sum(longueurs) / len(longueurs):.2f} bp")
-    print(f"Longueur min     : {min(longueurs)} bp")
-    print(f"Longueur max     : {max(longueurs)} bp")
-    print(f"GC% moyen        : {sum(gc_percents) / len(gc_percents):.2f}%")
-    print(f"Séquences valides: {nb_valides}/{len(sequences)}")
-    print()
+    print("Statistiques globales")
+    print(f"  Longueur totale : {sum(lengths)} bp")
+    print(f"  Longueur moyenne : {sum(lengths) / len(lengths):.2f} bp")
+    print(f"  Longueur min/max : {min(lengths)} / {max(lengths)} bp")
+    print(f"  GC% moyen : {sum(gc_values) / len(gc_values):.2f}%")
+    print(f"  Séquences avec alphabet ATCGN : {valid_count}/{len(stats)}")
 
 
 def main():
-    """Point d'entrée principal du programme"""
-    print("\n" + "="*50)
-    print("       ANALYSEUR DE FICHIERS FASTA")
-    print("="*50 + "\n")
-
-    # Vérifier les arguments
-    if len(sys.argv) < 2:
-        filepath = "sequences.fasta"
-        print(f"⚠️  Aucun fichier spécifié. Utilisation par défaut : {filepath}")
-    else:
-        filepath = sys.argv[1]
-
-    print(f"📂 Fichier analysé : {filepath}\n")
-
-    # 1. Parser le fichier
+    filepath = sys.argv[1] if len(sys.argv) > 1 else "sequences.fasta"
     sequences = parse_fasta(filepath)
 
     if not sequences:
-        print("❌ Aucune séquence trouvée ou fichier invalide.")
-        return
+        print("Aucune séquence analysable.", file=sys.stderr)
+        return 1
 
-    # 2. Calculer les statistiques
     stats = calculate_stats(sequences)
-
-    # 3. Afficher le rapport
     print_report(sequences, stats)
-
-    # 4. Statistiques globales
-    calculate_global_stats(sequences, stats)
-
-    print("✅ Analyse terminée avec succès !")
+    print_global_stats(stats)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
