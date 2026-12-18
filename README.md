@@ -1,6 +1,6 @@
 # FASTA Analyzer
 
-J’ai développé ce projet dans le cadre de la constitution de mon portfolio bioinformatique. L’objectif est d’explorer un fichier FASTA d’ADN avec un script Python simple, lisible et réutilisable : lecture des séquences, vérification de l’alphabet, calcul de longueur et de contenu GC.
+J’ai développé ce projet pour mettre en pratique une démarche d’analyse reproductible sur des séquences d’ADN au format FASTA : lecture des séquences, vérification de l’alphabet, calcul de longueur et de contenu GC.
 
 Le projet ne cherche pas à remplacer un logiciel d’analyse génomique. Il montre ma manière de structurer un traitement de données biologiques élémentaire, de contrôler les entrées et de restituer des résultats compréhensibles.
 
