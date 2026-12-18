@@ -1,168 +1,50 @@
-# 🧬 Analyseur de Fichiers FASTA
+# FASTA Analyzer
 
-> Outil Python professionnel pour l'analyse de séquences biologiques
+Outil Python d’exploration de fichiers FASTA contenant des séquences d’ADN. Il lit des fichiers multi-séquences, vérifie l’alphabet nucléotidique utilisé et produit des statistiques simples pour faciliter une première vérification du contenu.
 
-[![Python](https://img.shields.io/badge/Python-3.7%2B-blue.svg)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+Ce dépôt est un projet de portfolio : il illustre une approche de code lisible et modulaire appliquée à un format courant en bioinformatique.
 
-## Description
+## Ce que fait l’outil
 
-Script bioinformatique professionnel permettant l'analyse automatisée de fichiers FASTA. Conçu pour les environnements R&D et les pipelines d'analyse génomique.
+- lit des séquences FASTA, y compris lorsque les séquences sont écrites sur plusieurs lignes ;
+- normalise les séquences en majuscules ;
+- signale les caractères situés hors de l’alphabet `ATCGN` ;
+- calcule, pour chaque séquence, sa longueur et son pourcentage GC ;
+- affiche des statistiques globales : nombre de séquences, longueurs minimale, maximale et moyenne, GC% moyen.
 
-## Fonctionnalités
-
-- ✅ **Parsing FASTA** : Lecture et structuration de fichiers multi-séquences
-- ✅ **Validation** : Détection de caractères non nucléotidiques (ATCGN)
-- ✅ **Statistiques biologiques** : Calcul automatique de :
-  - Longueur des séquences
-  - Pourcentage GC (contenu en Guanine/Cytosine)
-  - Statistiques globales (min, max, moyenne)
-- ✅ **Gestion d'erreurs** : Robustesse face aux fichiers corrompus
-- ✅ **Rapports formatés** : Sortie lisible pour analyses
-
-## Installation
+## Exemple d’utilisation
 
 ```bash
-# Cloner le dépôt
 git clone https://github.com/romeoDjoman/fasta-analyzer.git
 cd fasta-analyzer
-
-# Aucune dépendance externe requise (Python standard library uniquement)
-```
-
-## Utilisation
-
-### Commande de base
-
-```bash
 python fasta_analyzer.py sequences.fasta
 ```
 
-### Exemple de sortie
+Aucune dépendance externe n’est nécessaire : le script utilise la bibliothèque standard de Python.
 
-```
-==================================================
-       ANALYSEUR DE FICHIERS FASTA
-==================================================
+## Organisation
 
-📂 Fichier analysé : sequences.fasta
+- [`fasta_analyzer.py`](./fasta_analyzer.py) : lecture du FASTA, validation, calculs et génération du rapport ;
+- [`sequences.fasta`](./sequences.fasta) : jeu de données d’exemple.
 
-Nombre de séquences analysées : 4
+## Ce que ce projet démontre
 
-==================================================
-Séquence : seq1_human_BRCA1
-==================================================
-Longueur : 90 bp
-GC%      : 52.22%
-Statut   : ✅ Valide
+- manipulation de fichiers texte et de données de séquences en Python ;
+- découpage du traitement en fonctions documentées ;
+- gestion des entrées absentes ou vides ;
+- production d’un rapport de terminal directement exploitable.
 
-==================================================
-Séquence : seq3_invalid
-==================================================
-Longueur : 11 bp
-GC%      : 36.36%
-Statut   : ❌ Invalide
-Caractères non autorisés : X, Y, Z
+## Limites actuelles
 
-==================================================
-STATISTIQUES GLOBALES
-==================================================
-Longueur totale  : 149 bp
-Longueur moyenne : 37.25 bp
-GC% moyen        : 56.78%
-Séquences valides: 3/4
+L’outil est conçu pour des séquences d’ADN utilisant l’alphabet `ATCGN`. Il ne réalise ni annotation biologique, ni alignement, ni contrôle qualité de données de séquençage. La présence d’un caractère hors alphabet signale un format inattendu, mais ne permet pas d’identifier une contamination biologique.
 
-✅ Analyse terminée avec succès !
-```
+## Pistes d’évolution
 
-## Cas d'usage
+- export des résultats au format CSV ou JSON ;
+- prise en charge d’autres codes IUPAC ;
+- ajout de tests unitaires ;
+- traitement de fichiers FASTQ dans un outil distinct.
 
-### En environnement R&D
+## Technologies
 
-- Contrôle qualité de séquences avant alignement
-- Détection de contaminations (caractères invalides)
-- Calcul rapide de métriques biologiques
-
-### En pipeline bioinformatique
-
-```bash
-# Intégration dans un workflow
-python fasta_analyzer.py raw_sequences.fasta > quality_report.txt
-```
-
-## Détails techniques
-
-### Architecture
-
-```
-fasta_analyzer.py
-├── parse_fasta()        → Lecture et parsing
-├── validate_sequence()  → Validation ATCGN
-├── calculate_stats()    → Calcul des métriques
-└── print_report()       → Génération du rapport
-```
-
-### Format d'entrée attendu
-
-```fasta
->header_sequence_1
-ATCGATCGATCG
->header_sequence_2
-GCTAGCTAGCTA
-GCTAGCTAGCTA
-```
-
-### Gestion des cas limites
-
-- ✅ Séquences multi-lignes
-- ✅ Lignes vides ignorées
-- ✅ Conversion majuscules automatique
-- ✅ Headers avec métadonnées
-
-## Tests
-
-### Fichier de test fourni
-
-```bash
-python fasta_analyzer.py sequences.fasta
-```
-
-### Créer vos propres tests
-
-```python
-# Validation unitaire
-from fasta_analyzer import validate_sequence
-
-valide, invalides = validate_sequence("ATCGXYZ")
-print(valide)     # False
-print(invalides)  # ['X', 'Y', 'Z']
-```
-
-## Compétences démontrées
-
-**Python avancé** :
-- Gestion de fichiers et I/O
-- Structures de données (dict, set, tuple)
-- Gestion d'exceptions
-- Docstrings et documentation
-
-**Bioinformatique** :
-- Formats standards (FASTA)
-- Métriques biologiques (GC%)
-- Validation de séquences
-- Parsing de données génomiques
-
-**Ingénierie logicielle** :
-- Code modulaire et réutilisable
-- Conventions professionnelles
-- Gestion d'erreurs robuste
-- Interface CLI
-
-## Améliorations futures
-
-- [ ] Export des résultats en CSV/JSON
-- [ ] Détection de séquences répétées
-- [ ] Calcul de la complexité des séquences
-- [ ] Support FASTQ (avec scores qualité)
-- [ ] Parallélisation pour gros fichiers
-
+Python · FASTA · ligne de commande
