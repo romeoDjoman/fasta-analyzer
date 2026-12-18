@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-label="Rapport d'analyse FASTA">
+  <rect width="1100" height="470" fill="#0f172a"/>
+  <rect x="32" y="28" width="1036" height="414" rx="12" fill="#111827" stroke="#334155"/>
+  <text x="70" y="82" fill="#e2e8f0" font-family="Menlo, Consolas, monospace" font-size="28" font-weight="700">FASTA Analyzer — rapport sur le jeu d’essai</text>
+  <text x="70" y="125" fill="#94a3b8" font-family="Menlo, Consolas, monospace" font-size="20">Nombre de séquences : 4</text>
+  <line x1="70" y1="151" x2="1030" y2="151" stroke="#334155"/>
+  <text x="70" y="195" fill="#e2e8f0" font-family="Menlo, Consolas, monospace" font-size="21">seq1_human_BRCA1   longueur 90 bp   GC 47,78 %   alphabet ATCGN</text>
+  <text x="70" y="237" fill="#e2e8f0" font-family="Menlo, Consolas, monospace" font-size="21">seq2_bacteria      longueur 30 bp   GC 53,33 %   alphabet ATCGN</text>
+  <text x="70" y="279" fill="#fbbf24" font-family="Menlo, Consolas, monospace" font-size="21">seq3_invalid       longueur 11 bp   GC 36,36 %   hors alphabet : X, Y, Z</text>
+  <text x="70" y="321" fill="#e2e8f0" font-family="Menlo, Consolas, monospace" font-size="21">seq4_high_gc       longueur 18 bp   GC 100,00 %  alphabet ATCGN</text>
+  <line x1="70" y1="350" x2="1030" y2="350" stroke="#334155"/>
+  <text x="70" y="395" fill="#cbd5e1" font-family="Menlo, Consolas, monospace" font-size="20">Longueur min/max : 11 / 90 bp   ·   3/4 séquences avec alphabet ATCGN</text>
+</svg>
